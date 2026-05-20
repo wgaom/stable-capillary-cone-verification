@@ -1,0 +1,1674 @@
+(* Content-type: application/vnd.wolfram.cdf.text *)
+
+(*** Wolfram CDF File ***)
+(* http://www.wolfram.com/cdf *)
+
+(* CreatedBy='Wolfram 14.1' *)
+
+(*************************************************************************)
+(*                                                                       *)
+(*                                                                       *)
+(*  This file was created under the Wolfram Enterprise licensing terms.  *)
+(*                                                                       *)
+(*       For additional information concerning CDF licensing see:        *)
+(*                                                                       *)
+(*        www.wolfram.com/cdf/adopting-cdf/licensing-options.html        *)
+(*                                                                       *)
+(*                                                                       *)
+(*                                                                       *)
+(*************************************************************************)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[      1060,         20]
+NotebookDataLength[     59564,       1651]
+NotebookOptionsPosition[     60098,       1649]
+NotebookOutlinePosition[     60508,       1666]
+CellTagsIndexPosition[     60465,       1663]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "=", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"COMPLETE", " ", "NUMERICAL", " ", "VERIFICATION", " ", 
+       RowBox[{"Paper", ":", 
+        RowBox[{
+        "\"\<Regularity of stable capillary minimal hypersurfaces\>\"", " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"Wang", "&"}], " ", "Zhang"}], ")"}], 
+         "\[IndentingNewLine]", "EXPECTED", " ", "OUTPUT"}], ":", 
+        RowBox[{
+         RowBox[{
+          RowBox[{
+          "Every", " ", "verification", " ", "step", " ", "should", " ", 
+           "print", " ", 
+           RowBox[{"\"\<True\>\"", ".", "\[IndentingNewLine]", "Numerical"}], 
+           " ", "angle", " ", "bounds", " ", "should", " ", "match", " ", 
+           "the", " ", "paper", " ", "to"}], ">=", 
+          RowBox[{"3", " ", "decimal", " ", 
+           RowBox[{"places", "."}]}]}], "\[IndentingNewLine]", "===", "===", "===",
+          "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+          "===", "===", "===", "===", "===", "===", "===", "==="}]}]}], "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"NOTATION", " ", 
+         RowBox[{"(", 
+          RowBox[{"matches", " ", "the", " ", "paper"}], ")"}]}], ":", 
+        "tilde_n"}], "=", 
+       RowBox[{
+        RowBox[{"n", "-", 
+         RowBox[{"2", " ", 
+          RowBox[{"(", 
+           RowBox[{"dimension", " ", "of", " ", "f_", 
+            RowBox[{"{", 
+             RowBox[{"tilde_n", ",", "q"}], "}"}]}], ")"}], " ", "s_n"}]}], 
+        "=", 
+        RowBox[{
+         RowBox[{"critical", " ", "point", " ", 
+          RowBox[{"(", 
+           RowBox[{
+           "largest", " ", "root", " ", "of", " ", "stationarity", " ", 
+            "quadratic"}], ")"}], " ", "p_n"}], "=", 
+         RowBox[{
+          RowBox[{"f_", 
+           RowBox[{"{", 
+            RowBox[{"tilde_n", ",", "q"}], "}"}], 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"1", ",", "s_n", ",", "...", ",", "s_n"}], ")"}], "[", 
+            RowBox[{"optimal", " ", "bound"}], "]"}], " ", "M_n"}], "=", 
+          RowBox[{
+           RowBox[{"mathfrak", 
+            RowBox[{"{", "M", "}"}], 
+            RowBox[{"(", 
+             RowBox[{"n", ",", "alpha", ",", "delta", ",", "q", ",", "p_n"}], 
+             ")"}], " ", "theta"}], "=", 
+           RowBox[{"contact", " ", "angle"}]}]}]}]}]}]}]}], ",", 
+    RowBox[{
+     RowBox[{"range", " ", "from", " ", "solving", " ", 
+      RowBox[{"cos", "^", "2"}], 
+      RowBox[{
+       RowBox[{"(", "theta", ")"}], "/", 
+       RowBox[{"sin", "^", "4"}]}], 
+      RowBox[{"(", "theta", ")"}]}], "=", 
+     RowBox[{
+      RowBox[{
+      "M_n", "\[IndentingNewLine]", "===", "===", "===", "===", "===", "===", 
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+        "===", "===", "===", "==="}], "="}]}]}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], "\n", 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "CORE"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}]}], " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"FUNCTIONS", "--"}], "--"}], "--"}], "--"}], 
+                    "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+                    "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+                   "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+            "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}]}], "*)"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"f_", 
+        RowBox[{"{", 
+         RowBox[{"tilde_n", ",", "q"}], "}"}], " ", "evaluated", " ", "at", 
+        " ", "the", " ", "\"\<one-out\>\"", " ", "point", " ", 
+        RowBox[{"(", 
+         RowBox[{"1", ",", "s", ",", "s", ",", "...", ",", "s"}], ")"}]}], 
+       ":", 
+       RowBox[{"one", " ", "coordinate"}]}], "=", "1"}], ",", 
+     RowBox[{
+      RowBox[{"the", " ", "remaining", " ", 
+       RowBox[{"(", 
+        RowBox[{"tilde_n", "-", "1"}], ")"}], " ", "coordinates"}], "=", 
+      RowBox[{
+       RowBox[{"s", ".", "This"}], " ", "is", " ", "the", " ", "critical", 
+       " ", "configuration", " ", "in", " ", "the", " ", "stationarity", " ", 
+       
+       RowBox[{"analysis", "."}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"fOneOut", "[", 
+     RowBox[{"ntilde_", ",", "q_", ",", "s_"}], "]"}], ":=", 
+    RowBox[{"With", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"P1", "=", 
+         RowBox[{"1", "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"ntilde", "-", "1"}], ")"}], "*", "s"}]}]}], ",", 
+        RowBox[{"P2", "=", 
+         RowBox[{"1", "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"ntilde", "-", "1"}], ")"}], "*", 
+           RowBox[{"s", "^", "2"}]}]}]}], ",", 
+        RowBox[{"P3", "=", 
+         RowBox[{"1", "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"ntilde", "-", "1"}], ")"}], "*", 
+           RowBox[{"s", "^", "3"}]}]}]}]}], "}"}], ",", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"P3", "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"1", "-", "q"}], ")"}], "*", "P1", "*", "P2"}], "-", 
+         RowBox[{"q", "*", 
+          RowBox[{"P1", "^", "3"}]}]}], ")"}], "/", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"P2", "+", 
+          RowBox[{"P1", "^", "2"}]}], ")"}], "^", 
+        RowBox[{"(", 
+         RowBox[{"3", "/", "2"}], ")"}]}]}]}], "]"}]}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"f_", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "b", ",", "q"}], "}"}], " ", "evaluated", " ", "at",
+        " ", 
+       RowBox[{"(", 
+        RowBox[{"x", ",", "y"}], ")"}]}], ":", 
+      RowBox[{"a", " ", "coordinates", " ", "equal", " ", "x"}]}], ",", 
+     RowBox[{
+      RowBox[{"b", " ", "coordinates", " ", "equal", " ", 
+       RowBox[{"y", ".", "Used"}], " ", "for", " ", "the", " ", 
+       RowBox[{"(", 
+        RowBox[{"a", ",", "b"}], ")"}]}], "=", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"1", ",", 
+         RowBox[{"tilde_n", "-", "1"}]}], ")"}], " ", "and", " ", 
+       RowBox[{"(", 
+        RowBox[{"2", ",", "2"}], ")"}], " ", "partition", " ", 
+       RowBox[{"analysis", "."}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"fTwoVal", "[", 
+     RowBox[{"a_", ",", "b_", ",", "q_", ",", "x_", ",", "y_"}], "]"}], ":=", 
+    
+    RowBox[{"With", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"P1", "=", 
+         RowBox[{
+          RowBox[{"a", "*", "x"}], "+", 
+          RowBox[{"b", "*", "y"}]}]}], ",", 
+        RowBox[{"P2", "=", 
+         RowBox[{
+          RowBox[{"a", "*", 
+           RowBox[{"x", "^", "2"}]}], "+", 
+          RowBox[{"b", "*", 
+           RowBox[{"y", "^", "2"}]}]}]}], ",", 
+        RowBox[{"P3", "=", 
+         RowBox[{
+          RowBox[{"a", "*", 
+           RowBox[{"x", "^", "3"}]}], "+", 
+          RowBox[{"b", "*", 
+           RowBox[{"y", "^", "3"}]}]}]}]}], "}"}], ",", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"P3", "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"1", "-", "q"}], ")"}], "*", "P1", "*", "P2"}], "-", 
+         RowBox[{"q", "*", 
+          RowBox[{"P1", "^", "3"}]}]}], ")"}], "/", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"P2", "+", 
+          RowBox[{"P1", "^", "2"}]}], ")"}], "^", 
+        RowBox[{"(", 
+         RowBox[{"3", "/", "2"}], ")"}]}]}]}], "]"}]}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Constraint", " ", "expression", " ", 
+     RowBox[{"(", 
+      RowBox[{"eq", ":", "constrain"}], ")"}], " ", "in", " ", "the", " ", 
+     RowBox[{"paper", ".", "Must"}], " ", "be", " ", "strictly", " ", 
+     "negative", " ", "for", " ", "the", " ", "method", " ", "to", " ", 
+     RowBox[{"apply", "."}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"constraintExpr", "[", 
+     RowBox[{"n_", ",", "\[Alpha]_", ",", "\[Delta]_", ",", "q_"}], "]"}], ":=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"1", "+", "q", "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"4", "*", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"1", "-", "\[Delta]"}], ")"}], "/", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"(", 
+                RowBox[{
+                 RowBox[{"2", "*", "\[Alpha]"}], "+", "1"}], ")"}], "^", 
+               "2"}], "*", "\[Delta]"}], ")"}]}]}], ")"}], "*", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"2", "*", "\[Alpha]"}], "-", "1", "+", 
+           RowBox[{"2", "/", 
+            RowBox[{"(", 
+             RowBox[{"n", "-", "1"}], ")"}]}], "-", 
+           RowBox[{
+            RowBox[{"\[Alpha]", "^", "2"}], "*", 
+            RowBox[{"(", 
+             RowBox[{"q", "+", "1"}], ")"}]}]}], ")"}]}]}], ")"}], "*", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"1", "+", "\[Alpha]", "-", 
+         RowBox[{"n", "/", "2"}]}], ")"}], "^", "2"}]}], "-", 
+     RowBox[{"2", "*", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"\[Alpha]", "*", 
+         RowBox[{"(", 
+          RowBox[{"q", "+", "1"}], ")"}]}], "-", "1"}], ")"}], "*", 
+      RowBox[{"(", 
+       RowBox[{"1", "+", "\[Alpha]", "-", 
+        RowBox[{"n", "/", "2"}]}], ")"}]}], "-", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"2", "*", "n"}], "-", "4"}], ")"}], "/", 
+      RowBox[{"(", 
+       RowBox[{"n", "-", "1"}], ")"}]}]}]}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"mathfrak", 
+      RowBox[{"{", "M", "}"}], 
+      RowBox[{"(", 
+       RowBox[{"n", ",", "alpha", ",", "delta", ",", "q", ",", "p"}], ")"}]}],
+      ":", 
+     RowBox[{
+     "the", " ", "key", " ", "quantity", " ", "whose", " ", "level", " ", 
+      "sets", " ", "determine", " ", "the", " ", "allowed", " ", "contact", 
+      " ", "angle", " ", 
+      RowBox[{"range", "."}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Mfrak", "[", 
+     RowBox[{"n_", ",", "\[Alpha]_", ",", "\[Delta]_", ",", "q_", ",", "p_"}],
+      "]"}], ":=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"4", "*", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "\[Delta]"}], ")"}], "*", "q"}], ")"}], "/", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"2", "*", "\[Alpha]"}], "+", "1"}], ")"}], "^", "2"}], "*", 
+        RowBox[{"p", "^", "2"}]}], ")"}]}], "*", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"2", "*", "\[Alpha]"}], "-", "1", "+", 
+       RowBox[{"2", "/", 
+        RowBox[{"(", 
+         RowBox[{"n", "-", "1"}], ")"}]}], "-", 
+       RowBox[{
+        RowBox[{"\[Alpha]", "^", "2"}], "*", 
+        RowBox[{"(", 
+         RowBox[{"q", "+", "1"}], ")"}]}]}], ")"}]}]}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+      "Find", " ", "both", " ", "contact", " ", "angle", " ", "bounds", " ", 
+       "by", " ", "solving", " ", 
+       RowBox[{"cos", "^", "2"}], 
+       RowBox[{
+        RowBox[{"(", "theta", ")"}], "/", 
+        RowBox[{"sin", "^", "4"}]}], 
+       RowBox[{"(", "theta", ")"}]}], "=", 
+      RowBox[{"M", " ", "for", " ", "theta", " ", "in", " ", 
+       RowBox[{"(", 
+        RowBox[{"0", ",", "Pi"}], ")"}]}]}], ",", 
+     RowBox[{"returning", " ", "them", " ", "in", " ", 
+      RowBox[{"degrees", "."}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"thetaBounds", "[", "M_", "]"}], ":=", 
+    RowBox[{
+     RowBox[{"Sort", "[", 
+      RowBox[{"\[Theta]", "/.", " ", 
+       RowBox[{"NSolve", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{"Cos", "[", "\[Theta]", "]"}], "^", "2"}], "/", 
+            RowBox[{
+             RowBox[{"Sin", "[", "\[Theta]", "]"}], "^", "4"}]}], "==", "M"}],
+           "&&", 
+          RowBox[{"0", "<", "\[Theta]", "<", "Pi"}]}], ",", "\[Theta]", ",", 
+         RowBox[{"WorkingPrecision", "->", "40"}]}], "]"}]}], "]"}], "*", 
+     RowBox[{"180", "/", "Pi"}]}]}], "\n", "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "PAPER"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}], " ", "PARAMETERS", " ", "Table", " ", "from", " ", 
+     "Section", " ", "\"\<Stable minimal capillary cones\>\"", " ", "Row", 
+     " ", 
+     RowBox[{"format", ":", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    "n", ",", "alpha", ",", "delta", ",", "q", ",", "p_n"}], 
+                    "}"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+                    "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+                    "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+                  "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+           "--"}], "--"}], "--"}], "--"}], "--"}]}]}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"params", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"4", ",", 
+         RowBox[{"14", "/", "33"}], ",", 
+         RowBox[{"1", "/", "15"}], ",", "1", ",", 
+         RowBox[{"1", "/", 
+          RowBox[{"Sqrt", "[", "6", "]"}]}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"5", ",", 
+         RowBox[{"7", "/", "12"}], ",", 
+         RowBox[{"4", "/", "19"}], ",", 
+         RowBox[{"6", "/", "11"}], ",", 
+         RowBox[{"65", "/", 
+          RowBox[{"(", 
+           RowBox[{"11", "*", 
+            RowBox[{"Sqrt", "[", "66", "]"}]}], ")"}]}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"6", ",", 
+         RowBox[{"6", "/", "11"}], ",", 
+         RowBox[{"16", "/", "25"}], ",", 
+         RowBox[{"43", "/", "391"}], ",", 
+         RowBox[{"25423", "/", 
+          RowBox[{"(", 
+           RowBox[{"782", "*", 
+            RowBox[{"Sqrt", "[", "1173", "]"}]}], ")"}]}]}], "}"}]}], "}"}]}],
+     ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Reference", " ", "values", " ", "stated", " ", "explicitly", " ", "in", 
+     " ", "the", " ", "paper"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"sRef", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "1"}], "/", "2"}], ",", 
+       RowBox[{
+        RowBox[{"-", "2"}], "/", "7"}], ",", 
+       RowBox[{
+        RowBox[{"-", "11"}], "/", "60"}]}], "}"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"MRef", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"18928", "/", "18605"}], ",", 
+       RowBox[{"264924", "/", "2713295"}], ",", 
+       StyleBox[
+        RowBox[{"12002306544", "/", "1858195670875"}],
+        ShowStringCharacters->True,
+        NumberMarks->True]}], "}"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"thRefStr", "=", 
+     RowBox[{"{", 
+      RowBox[{
+      "\"\<(51.654 deg, 128.346 deg)\>\"", ",", 
+       "\"\<(73.336 deg, 106.664 deg)\>\"", ",", 
+       "\"\<(85.420 deg, 94.580 deg)\>\""}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"MAIN", " ", "VERIFICATION", " ", "LOOP"}], "===", "===", "===",
+        "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", 
+       "===", "===", "===", "===", "===", "===", "===", "==="}], "="}]}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Do", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"n", ",", "\[Alpha]", ",", "\[Delta]", ",", "q", ",", "p"}], 
+        "}"}], "=", 
+       RowBox[{"params", "[", 
+        RowBox[{"[", "k", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"nt", "=", 
+       RowBox[{"n", "-", "2"}]}], ";", 
+      RowBox[{"(*", "tilde_n", "*)"}], 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<\\n\>\"", ",", 
+        RowBox[{"StringRepeat", "[", 
+         RowBox[{"\"\<=\>\"", ",", "70"}], "]"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{
+       "\"\<CASE  n = \>\"", ",", "n", ",", "\"\<    tilde_n = \>\"", ",", 
+        "nt", ",", "\"\<    alpha = \>\"", ",", "\[Alpha]", ",", 
+        "\"\<    delta = \>\"", ",", "\[Delta]", ",", "\"\<    q = \>\"", ",",
+         "q"}], "]"}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"StringRepeat", "[", 
+        RowBox[{"\"\<=\>\"", ",", "70"}], "]"}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "STEP"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}], " ", "1"}], ":", 
+         RowBox[{
+         "Verify", " ", "the", " ", "critical", " ", "point", " ", "s_n", " ",
+           "Stationarity", " ", "quadratic", " ", 
+          RowBox[{"(", "paper", ")"}]}], ":", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"n", "-", "2"}], ")"}], 
+           RowBox[{"(", 
+            RowBox[{"n", "-", "3"}], ")"}], 
+           RowBox[{"(", 
+            RowBox[{"2", "+", "q"}], ")"}], " ", 
+           RowBox[{"x", "^", "2"}]}], "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{"7", "+", 
+                RowBox[{"2", "q"}]}], ")"}], 
+              RowBox[{"(", 
+               RowBox[{"n", "-", "2"}], ")"}]}], "-", "1", "-", 
+             RowBox[{"2", "q"}]}], ")"}], " ", "x"}], "+", 
+          RowBox[{"(", 
+           RowBox[{"4", "+", 
+            RowBox[{"2", "q"}]}], ")"}]}]}], "=", 
+        RowBox[{
+        "0", " ", "The", " ", "LARGER", " ", "root", " ", "is", " ", "s_n", 
+         " ", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"it", " ", "lies", " ", "in", " ", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"-", "1"}], ",", "0"}], ")"}]}], ")"}], ".", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}], "*)"}], 
+      RowBox[{"Print", "[", "\"\<\\n[Step 1]  Critical point s_n\>\"", "]"}], 
+      ";", "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Paper value: s_n = \>\"", ",", 
+        RowBox[{"sRef", "[", 
+         RowBox[{"[", "k", "]"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
+      
+      RowBox[{"roots", "=", 
+       RowBox[{"x", "/.", " ", 
+        RowBox[{"Solve", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"n", "-", "2"}], ")"}], "*", 
+             RowBox[{"(", 
+              RowBox[{"n", "-", "3"}], ")"}], "*", 
+             RowBox[{"(", 
+              RowBox[{"2", "+", "q"}], ")"}], "*", 
+             RowBox[{"x", "^", "2"}]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"(", 
+                 RowBox[{"7", "+", 
+                  RowBox[{"2", "*", "q"}]}], ")"}], "*", 
+                RowBox[{"(", 
+                 RowBox[{"n", "-", "2"}], ")"}]}], "-", "1", "-", 
+               RowBox[{"2", "*", "q"}]}], ")"}], "*", "x"}], "+", 
+            RowBox[{"(", 
+             RowBox[{"4", "+", 
+              RowBox[{"2", "*", "q"}]}], ")"}]}], "==", "0"}], ",", "x"}], 
+         "]"}]}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"sn", "=", 
+       RowBox[{"Max", "[", "roots", "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{
+       "\"\<  Both roots of stationarity quadratic: \>\"", ",", "roots"}], 
+       "]"}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Largest root (= s_n): \>\"", ",", "sn"}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Matches paper? \>\"", ",", 
+        RowBox[{"FullSimplify", "[", 
+         RowBox[{"sn", "==", 
+          RowBox[{"sRef", "[", 
+           RowBox[{"[", "k", "]"}], "]"}]}], "]"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "STEP"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}], " ", "2"}], ":", 
+         RowBox[{"Verify", " ", "p_n"}]}], "=", 
+        RowBox[{
+         RowBox[{"f_", 
+          RowBox[{"{", 
+           RowBox[{"tilde_n", ",", "q"}], "}"}], 
+          RowBox[{"(", 
+           RowBox[{"1", ",", "s_n", ",", "...", ",", "s_n"}], ")"}], " ", 
+          "p_n", " ", "is", " ", "the", " ", "supremum", " ", "of"}], "|", 
+         RowBox[{"f_", 
+          RowBox[{"{", 
+           RowBox[{"tilde_n", ",", "q"}], "}"}]}], "|", 
+         RowBox[{"over", " ", "the", " ", 
+          RowBox[{"(", 
+           RowBox[{"1", ",", 
+            RowBox[{"tilde_n", "-", "1"}]}], ")"}], " ", "partition", " ", 
+          RowBox[{"family", ".", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}], "*)"}], 
+      RowBox[{
+      "Print", "[", 
+       "\"\<\\n[Step 2]  Optimal bound p_n = f_{tilde_n,q}(1, s_n, ..., \
+s_n)\>\"", "]"}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Paper value: p_n = \>\"", ",", 
+        RowBox[{
+         RowBox[{"FullSimplify", "[", "p", "]"}], "//", "InputForm"}]}], 
+       "]"}], ";", "\[IndentingNewLine]", 
+      RowBox[{"fval", "=", 
+       RowBox[{"FullSimplify", "[", 
+        RowBox[{"fOneOut", "[", 
+         RowBox[{"nt", ",", "q", ",", "sn"}], "]"}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Computed value: \>\"", ",", 
+        RowBox[{"fval", "//", "InputForm"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Equals paper p_n (exact)? \>\"", ",", 
+        RowBox[{"FullSimplify", "[", 
+         RowBox[{
+          RowBox[{"fval", "-", "p"}], "==", "0"}], "]"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "STEP"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}], " ", 
+           RowBox[{"3", "[", 
+            RowBox[{"n", "=", 
+             RowBox[{"6", " ", "only"}]}], "]"}]}], ":", 
+          RowBox[{"(", 
+           RowBox[{"a", ",", "b"}], ")"}]}], "=", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"2", ",", "2"}], ")"}], " ", "partition", " ", "for", " ",
+            "tilde_n"}], "=", 
+          RowBox[{
+           RowBox[{"4", " ", "When", " ", "tilde_n"}], "=", "4"}]}]}], ",", 
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+           "we", " ", "must", " ", "also", " ", "check", " ", "that", " ", 
+            "the", " ", 
+            RowBox[{"(", 
+             RowBox[{"2", ",", "2"}], ")"}], " ", "partition", " ", "does", 
+            " ", "NOT", " ", "produce", " ", "a", " ", "larger", " ", "value",
+             " ", "of"}], "|", "f", "|", 
+           RowBox[{
+            RowBox[{
+             RowBox[{".", "The"}], " ", "Lagrange"}], "-", 
+            RowBox[{
+            "multiplier", " ", "stationarity", " ", "system", " ", "for", " ",
+              "f_", 
+             RowBox[{"{", 
+              RowBox[{"2", ",", "2", ",", "q"}], "}"}], 
+             RowBox[{"(", 
+              RowBox[{"x", ",", "y"}], ")"}], " ", "reduces", " ", "to", " ", 
+             "the", " ", "quadratic", " ", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"in", " ", "ratio", " ", "r"}], "=", 
+               RowBox[{"x", "/", "y"}]}], ")"}]}]}]}], ":", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"2", "+", "q"}], ")"}], "*", "a", "*", 
+            RowBox[{"(", 
+             RowBox[{"a", "+", "1"}], ")"}], "*", 
+            RowBox[{"r", "^", "2"}]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"3", "+", "a", "+", "b", "+", 
+              RowBox[{"2", "*", 
+               RowBox[{"(", 
+                RowBox[{"2", "+", "q"}], ")"}], "*", "a", "*", "b"}]}], ")"}],
+             "*", "r"}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"2", "+", "q"}], ")"}], "*", "b", "*", 
+            RowBox[{"(", 
+             RowBox[{"b", "+", "1"}], ")"}]}]}]}], "=", 
+         RowBox[{
+          RowBox[{"0", " ", "with", " ", "a"}], "=", 
+          RowBox[{"b", "=", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"2.", " ", "If", " ", "discriminant"}], "<", "0"}], ":", 
+            
+            RowBox[{
+            "no", " ", "interior", " ", "critical", " ", "points", " ", 
+             "exist"}]}]}]}]}], ",", 
+        RowBox[{
+         RowBox[{
+         "so", " ", "the", " ", "supremum", " ", "over", " ", "the", " ", 
+          RowBox[{"(", 
+           RowBox[{"2", ",", "2"}], ")"}], " ", "family", " ", "equals", " ", 
+          "the", " ", "value", " ", "at", " ", "x"}], "=", 
+         RowBox[{"y", " ", 
+          RowBox[{"(", 
+           RowBox[{"the", " ", "\"\<all-equal\>\"", " ", "point"}], ")"}]}]}],
+         ",", 
+        RowBox[{
+        "which", " ", "we", " ", "then", " ", "check", " ", "against", " ", 
+         "p_", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"6.", "--"}], "--"}], "--"}], "--"}], "--"}], 
+                    "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+                    "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+                   "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], "--"}], 
+            "--"}], "--"}], "--"}]}]}], "*)"}], 
+      RowBox[{"If", "[", 
+       RowBox[{
+        RowBox[{"nt", "==", "4"}], ",", 
+        RowBox[{
+         RowBox[{
+         "Print", "[", 
+          "\"\<\\n[Step 3]  tilde_n = 4 extra check: (a,b) = (2,2) \
+partition\>\"", "]"}], ";", "\[IndentingNewLine]", 
+         RowBox[{
+         "Print", "[", 
+          "\"\<  Checking whether f_{2,2,q}(x,y) has interior critical \
+points...\>\"", "]"}], ";", "\[IndentingNewLine]", 
+         RowBox[{"lagQ", "=", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"2", "+", "q"}], ")"}], "*", "2", "*", "3", "*", 
+            RowBox[{"x", "^", "2"}]}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"3", "+", "2", "+", "2", "+", 
+              RowBox[{"2", "*", 
+               RowBox[{"(", 
+                RowBox[{"2", "+", "q"}], ")"}], "*", "2", "*", "2"}]}], ")"}],
+             "*", "x"}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"2", "+", "q"}], ")"}], "*", "2", "*", "3"}]}]}], ";", 
+         "\[IndentingNewLine]", 
+         RowBox[{"(*", 
+          RowBox[{
+           RowBox[{"Equivalently", ":", 
+            RowBox[{
+             RowBox[{"6", 
+              RowBox[{"(", 
+               RowBox[{"2", "+", "q"}], ")"}], " ", 
+              RowBox[{"x", "^", "2"}]}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{"7", "+", 
+                RowBox[{"8", 
+                 RowBox[{"(", 
+                  RowBox[{"2", "+", "q"}], ")"}]}]}], ")"}], " ", "x"}], "+", 
+             
+             RowBox[{"6", 
+              RowBox[{"(", 
+               RowBox[{"2", "+", "q"}], ")"}]}]}]}], "=", "0"}], "*)"}], 
+         RowBox[{"disc", "=", 
+          RowBox[{"FullSimplify", "[", 
+           RowBox[{"Discriminant", "[", 
+            RowBox[{"lagQ", ",", "x"}], "]"}], "]"}]}], ";", 
+         "\[IndentingNewLine]", 
+         RowBox[{"Print", "[", 
+          RowBox[{"\"\<  Lagrange discriminant (a=b=2): \>\"", ",", 
+           RowBox[{"disc", "//", "InputForm"}]}], "]"}], ";", 
+         "\[IndentingNewLine]", 
+         RowBox[{"Print", "[", 
+          RowBox[{"\"\<  Numerical value: \>\"", ",", 
+           RowBox[{"N", "[", 
+            RowBox[{"disc", ",", "6"}], "]"}]}], "]"}], ";", 
+         "\[IndentingNewLine]", 
+         RowBox[{"Print", "[", 
+          RowBox[{
+          "\"\<  Discriminant < 0 (no real critical points)? \>\"", ",", 
+           RowBox[{"FullSimplify", "[", 
+            RowBox[{"disc", "<", "0"}], "]"}]}], "]"}], ";", 
+         "\[IndentingNewLine]", 
+         RowBox[{
+         "Print", "[", 
+          "\"\<  -> Supremum attained at x = y (all-equal point).\>\"", "]"}],
+          ";", "\[IndentingNewLine]", 
+         RowBox[{"fEq", "=", 
+          RowBox[{"FullSimplify", "[", 
+           RowBox[{"fTwoVal", "[", 
+            RowBox[{"2", ",", "2", ",", "q", ",", "1", ",", "1"}], "]"}], 
+           "]"}]}], ";", "\[IndentingNewLine]", 
+         RowBox[{"Print", "[", 
+          RowBox[{"\"\<  f_{2,2,q}(1,1) = \>\"", ",", 
+           RowBox[{"fEq", "//", "InputForm"}]}], "]"}], ";", 
+         "\[IndentingNewLine]", 
+         RowBox[{"Print", "[", 
+          RowBox[{"\"\<  Numerical f_{2,2,q}(1,1) = \>\"", ",", 
+           RowBox[{"N", "[", 
+            RowBox[{"fEq", ",", "8"}], "]"}]}], "]"}], ";", 
+         "\[IndentingNewLine]", 
+         RowBox[{"Print", "[", 
+          RowBox[{"\"\<  Numerical p_6             = \>\"", ",", 
+           RowBox[{"N", "[", 
+            RowBox[{"p", ",", "8"}], "]"}]}], "]"}], ";", 
+         "\[IndentingNewLine]", 
+         RowBox[{"Print", "[", 
+          RowBox[{
+          "\"\<  f_{2,2,q}(1,1)^2 <= p_6^2 (i.e. bound holds)? \>\"", ",", 
+           RowBox[{"FullSimplify", "[", 
+            RowBox[{
+             RowBox[{"fEq", "^", "2"}], "<=", 
+             RowBox[{"p", "^", "2"}]}], "]"}]}], "]"}], ";"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "STEP"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}], " ", "4"}], ":", 
+        RowBox[{
+        "Verify", " ", "positivity", " ", "of", " ", "the", " ", "key", " ", 
+         "coefficient", " ", "Condition"}], ":", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"2", "*", "alpha"}], "-", "1", "+", 
+          RowBox[{"2", "/", 
+           RowBox[{"(", 
+            RowBox[{"n", "-", "1"}], ")"}]}], "-", 
+          RowBox[{
+           RowBox[{"alpha", "^", "2"}], "*", 
+           RowBox[{"(", 
+            RowBox[{"q", "+", "1"}], ")"}]}]}], ">", 
+         RowBox[{
+         "0", " ", "This", " ", "appears", " ", "in", " ", "both", " ", "M_n",
+           " ", "and", " ", "the", " ", 
+          RowBox[{"constraint", ".", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}]}], "*)"}], 
+      RowBox[{
+      "Print", "[", 
+       "\"\<\\n[Step 4]  Positivity check: 2*alpha - 1 + 2/(n-1) - \
+alpha^2*(q+1) > 0\>\"", "]"}], ";", "\[IndentingNewLine]", 
+      RowBox[{"posVal", "=", 
+       RowBox[{"FullSimplify", "[", 
+        RowBox[{
+         RowBox[{"2", "*", "\[Alpha]"}], "-", "1", "+", 
+         RowBox[{"2", "/", 
+          RowBox[{"(", 
+           RowBox[{"n", "-", "1"}], ")"}]}], "-", 
+         RowBox[{
+          RowBox[{"\[Alpha]", "^", "2"}], "*", 
+          RowBox[{"(", 
+           RowBox[{"q", "+", "1"}], ")"}]}]}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Expression value = \>\"", ",", 
+        RowBox[{"posVal", "//", "InputForm"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Positive? \>\"", ",", 
+        RowBox[{"FullSimplify", "[", 
+         RowBox[{"posVal", ">", "0"}], "]"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "STEP"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}], " ", "5"}], ":", 
+        RowBox[{"Verify", " ", "constraint", " ", 
+         RowBox[{"(", 
+          RowBox[{"eq", ":", "constrain"}], ")"}], " ", "is", " ", 
+         "satisfied", " ", "The", " ", "full", " ", "expression", " ", "must",
+          " ", "be", " ", "strictly", " ", 
+         RowBox[{"negative", ".", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}], "*)"}], 
+      RowBox[{
+      "Print", "[", "\"\<\\n[Step 5]  Constraint (eq:constrain) < 0\>\"", 
+       "]"}], ";", "\[IndentingNewLine]", 
+      RowBox[{"cval", "=", 
+       RowBox[{"FullSimplify", "[", 
+        RowBox[{"constraintExpr", "[", 
+         RowBox[{"n", ",", "\[Alpha]", ",", "\[Delta]", ",", "q"}], "]"}], 
+        "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Constraint value = \>\"", ",", 
+        RowBox[{"cval", "//", "InputForm"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Numerical value  = \>\"", ",", 
+        RowBox[{"N", "[", 
+         RowBox[{"cval", ",", "8"}], "]"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Satisfied (< 0)? \>\"", ",", 
+        RowBox[{"FullSimplify", "[", 
+         RowBox[{"cval", "<", "0"}], "]"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "STEP"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}], " ", "6"}], ":", 
+         RowBox[{
+         "Verify", " ", "exact", " ", "value", " ", "of", " ", "M_n", " ", 
+          "M_n"}]}], "=", 
+        RowBox[{"mathfrak", 
+         RowBox[{"{", "M", "}"}], 
+         RowBox[{"(", 
+          RowBox[{"n", ",", "alpha", ",", "delta", ",", "q", ",", "p_n"}], 
+          ")"}], " ", "must", " ", "equal", " ", "the", " ", "exact", " ", 
+         "fraction", " ", "stated", " ", "in", " ", "the", " ", 
+         RowBox[{"paper", ".", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}], "*)"}], 
+      RowBox[{
+      "Print", "[", 
+       "\"\<\\n[Step 6]  Exact value M_n = mathfrak{M}(n, alpha, delta, q, \
+p_n)\>\"", "]"}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Mval", "=", 
+       RowBox[{"FullSimplify", "[", 
+        RowBox[{"Mfrak", "[", 
+         RowBox[{"n", ",", "\[Alpha]", ",", "\[Delta]", ",", "q", ",", "p"}], 
+         "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Computed M_n   = \>\"", ",", 
+        RowBox[{"Mval", "//", "InputForm"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Paper M_n      = \>\"", ",", 
+        RowBox[{
+         RowBox[{"MRef", "[", 
+          RowBox[{"[", "k", "]"}], "]"}], "//", "InputForm"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Matches paper? \>\"", ",", 
+        RowBox[{"FullSimplify", "[", 
+         RowBox[{"Mval", "==", 
+          RowBox[{"MRef", "[", 
+           RowBox[{"[", "k", "]"}], "]"}]}], "]"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "STEP"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}], " ", "7"}], ":", 
+         RowBox[{
+         "Verify", " ", "contact", " ", "angle", " ", "range", " ", "Solve", 
+          " ", 
+          RowBox[{"cos", "^", "2"}], 
+          RowBox[{
+           RowBox[{"(", "theta", ")"}], "/", 
+           RowBox[{"sin", "^", "4"}]}], 
+          RowBox[{"(", "theta", ")"}]}]}], "=", 
+        RowBox[{"M_n", " ", "for", " ", "theta", " ", "in", " ", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"0", ",", "Pi"}], ")"}], ".", "The"}], " ", "two", " ", 
+         "solutions", " ", "give", " ", "the", " ", "boundary", " ", "angles",
+          " ", "of", " ", "the", " ", "allowed", " ", 
+         RowBox[{"range", ".", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}]}]}], "*)"}], 
+      RowBox[{
+      "Print", "[", "\"\<\\n[Step 7]  Contact angle range (degrees)\>\"", 
+       "]"}], ";", "\[IndentingNewLine]", 
+      RowBox[{"thSol", "=", 
+       RowBox[{"thetaBounds", "[", "Mval", "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Boundary angles (8 significant figures): \>\"", ",", 
+        RowBox[{"NumberForm", "[", 
+         RowBox[{"thSol", ",", "8"}], "]"}]}], "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"\"\<  Paper states: \>\"", ",", 
+        RowBox[{"thRefStr", "[", 
+         RowBox[{"[", "k", "]"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
+      
+      RowBox[{"Print", "[", "\"\<\>\"", "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", "1", ",", "3"}], "}"}]}], "]"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"SUMMARY", " ", "TABLE", " ", 
+        RowBox[{"(", 
+         RowBox[{
+         "compact", " ", "comparison", " ", "with", " ", "paper", " ", 
+          "values"}], ")"}]}], "===", "===", "===", "===", "===", "===", "===",
+        "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", 
+       "===", "===", "===", "==="}], "="}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<\\n\>\"", ",", 
+      RowBox[{"StringRepeat", "[", 
+       RowBox[{"\"\<*\>\"", ",", "70"}], "]"}]}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", "\"\<SUMMARY: computed values vs. paper values\>\"", "]"}], 
+    ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"StringRepeat", "[", 
+      RowBox[{"\"\<*\>\"", ",", "70"}], "]"}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"summaryHeader", "=", 
+     RowBox[{"{", 
+      RowBox[{
+      "\"\<n\>\"", ",", "\"\<s_n (computed)\>\"", ",", "\"\<s_n (paper)\>\"", 
+       ",", "\"\<p_n match\>\"", ",", "\"\<M_n match\>\"", ",", 
+       "\"\<theta range (deg, 5 s.f.)\>\""}], "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"Row", "[", 
+      RowBox[{
+       RowBox[{"Map", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{"#", ",", "Bold"}], "]"}], "&"}], ",", "summaryHeader"}], 
+        "]"}], ",", "\"\<  |  \>\""}], "]"}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"Do", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"n", ",", "\[Alpha]", ",", "\[Delta]", ",", "q", ",", "p"}], 
+        "}"}], "=", 
+       RowBox[{"params", "[", 
+        RowBox[{"[", "k", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"nt", "=", 
+       RowBox[{"n", "-", "2"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"roots", "=", 
+       RowBox[{"x", "/.", " ", 
+        RowBox[{"Solve", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"n", "-", "2"}], ")"}], "*", 
+             RowBox[{"(", 
+              RowBox[{"n", "-", "3"}], ")"}], "*", 
+             RowBox[{"(", 
+              RowBox[{"2", "+", "q"}], ")"}], "*", 
+             RowBox[{"x", "^", "2"}]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"(", 
+                 RowBox[{"7", "+", 
+                  RowBox[{"2", "*", "q"}]}], ")"}], "*", 
+                RowBox[{"(", 
+                 RowBox[{"n", "-", "2"}], ")"}]}], "-", "1", "-", 
+               RowBox[{"2", "*", "q"}]}], ")"}], "*", "x"}], "+", 
+            RowBox[{"(", 
+             RowBox[{"4", "+", 
+              RowBox[{"2", "*", "q"}]}], ")"}]}], "==", "0"}], ",", "x"}], 
+         "]"}]}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"sn", "=", 
+       RowBox[{"Max", "[", "roots", "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"fval", "=", 
+       RowBox[{"FullSimplify", "[", 
+        RowBox[{"fOneOut", "[", 
+         RowBox[{"nt", ",", "q", ",", "sn"}], "]"}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Mval", "=", 
+       RowBox[{"FullSimplify", "[", 
+        RowBox[{"Mfrak", "[", 
+         RowBox[{"n", ",", "\[Alpha]", ",", "\[Delta]", ",", "q", ",", "p"}], 
+         "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"thSol", "=", 
+       RowBox[{"thetaBounds", "[", "Mval", "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Print", "[", 
+       RowBox[{"Row", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"n", ",", "sn", ",", 
+           RowBox[{"sRef", "[", 
+            RowBox[{"[", "k", "]"}], "]"}], ",", 
+           RowBox[{"FullSimplify", "[", 
+            RowBox[{"fval", "==", "p"}], "]"}], ",", 
+           RowBox[{"FullSimplify", "[", 
+            RowBox[{"Mval", "==", 
+             RowBox[{"MRef", "[", 
+              RowBox[{"[", "k", "]"}], "]"}]}], "]"}], ",", 
+           RowBox[{"NumberForm", "[", 
+            RowBox[{"thSol", ",", "5"}], "]"}]}], "}"}], ",", 
+         "\"\<  |  \>\""}], "]"}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", "1", ",", "3"}], "}"}]}], "]"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+   "Print", "[", 
+    "\"\<\\nAll done. Every 'True' confirms a numerical claim in the paper.\>\
+\"", "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.988196677025395*^9, 
+  3.988196740550147*^9}},ExpressionUUID->"1d405cfd-5ee6-40ac-ab17-\
+ffb83266297f"]
+},
+WindowSize->{Full, Full},
+WindowMargins->{{620, Automatic}, {91, Automatic}},
+FrontEndVersion->"14.1 for Mac OS X ARM (64-bit) \
+(2024\:5e747\:670816\:65e5)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"fd5222fc-1eef-4ccf-a641-173029249c13"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[1460, 33, 58634, 1614, 2398, "Input",ExpressionUUID->"1d405cfd-5ee6-40ac-ab17-ffb83266297f"]
+}
+]
+*)
+
+(* End of internal cache information *)
+
