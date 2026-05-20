@@ -20,7 +20,7 @@ For each dimension $n \in \{4, 5, 6\}$ the script checks the following seven ite
 | 3 *(n = 6 only)* | The $(a,b)=(2,2)$ Lagrange discriminant is negative (no interior critical point), and the boundary value satisfies $\lvert f_{2,2,q}(1,1)\rvert \le p_6$ |
 | 4 | The positivity condition $2\alpha - 1 + \tfrac{2}{n-1} - \alpha^2(q+1) > 0$ holds |
 | 5 | The constraint inequality (eq:constrain) is strictly satisfied |
-| 6 | The quantity $\mathfrak{M}_n = \mathfrak{M}(n,\alpha,\delta,q,p_n)$ equals the exact fraction stated in the paper ($\tfrac{18928}{18605}$, $\tfrac{264924}{2713295}$, $\tfrac{44126127}{6836439500}$) |
+| 6 | The quantity $\mathfrak{M}_n = \mathfrak{M}(n,\alpha,\delta,q,p_n)$ equals the exact fraction stated in the paper ($\tfrac{18928}{18605}$, $\tfrac{264924}{2713295}$, $\tfrac{12002306544}{1858195670875}$) |
 | 7 | Solving $\cos^2\theta/\sin^4\theta = \mathfrak{M}_n$ reproduces the contact-angle ranges $(51.654°, 128.346°)$, $(73.336°, 106.664°)$, $(85.420°, 94.580°)$ |
 
 A compact summary table is printed at the end for easy comparison with the paper.
